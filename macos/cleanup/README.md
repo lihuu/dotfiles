@@ -2,6 +2,12 @@
 
 这个目录只放 macOS 上“可以直接清除”的维护脚本。
 
+## `disk-space-reclaim-runbook.md`
+
+完整的「内置盘空间回收」运维手册：体检定位 → 分类判断 → 各类缓存/垃圾/环境的清理命令（npm、Gradle、Maven、Android SDK、Docker、OrbStack VM、LM Studio 等），含安全注意事项和动态兜底配置说明。空间告急或周期性维护时按文档直接执行即可。
+
+详见 [disk-space-reclaim-runbook.md](./disk-space-reclaim-runbook.md)。
+
 ## `report-application-support-orphans.sh`
 
 扫描 `~/Library/Application Support` 的顶层目录，输出疑似卸载残留报告。
