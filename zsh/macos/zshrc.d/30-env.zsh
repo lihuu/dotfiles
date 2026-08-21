@@ -21,7 +21,8 @@ export SCCACHE_CACHE_SIZE="20G"
 # 全局唯一 JDK：GraalVM CE 25（含 native-image，兼容 OpenJDK 25）
 # 其他版本（Oracle GraalVM 21、OpenJDK 25.0.2、brew openjdk 26）已删除
 # 项目需要其他版本时在项目级单独配置（IDE/Maven 均支持）
-export JAVA_HOME=$HOME/Library/Java/JavaVirtualMachines/graalvm-ce-25.0.0/Contents/Home
+# 用 /usr/libexec/java_home 动态解析，避免 GraalVM 升小版本后写死的路径失效
+export JAVA_HOME=$(/usr/libexec/java_home -v 25)
 
 #export http_proxy="127.0.0.1:1080"
 #export https_proxy="127.0.0.1:1080"
@@ -42,6 +43,15 @@ export NODE_OPTIONS='--no-deprecation'
 #export http_proxy=http://127.0.0.1:8001
 #export https_proxy=http://127.0.0.1:8001
 #export NPM_CONFIG_REGISTRY=https://registry.npm.taobao.org
+
+# npm 缓存：SD 卡在位则用 SD 卡（省内置盘空间），不在位则回退本地（保证 install 不报错）
+# 用 env var 而非 npmrc，以便每次开 shell 动态判断 SD 卡是否挂载
+if [ -d /Volumes/SDCard ] && [ -w /Volumes/SDCard ]; then
+  mkdir -p /Volumes/SDCard/npm-cache
+  export npm_config_cache=/Volumes/SDCard/npm-cache
+else
+  export npm_config_cache=$HOME/.npm
+fi
 
 # zsh-ai 配置（当前保持注释，未启用）
 export ZSH_AI_PROVIDER="ollama"
