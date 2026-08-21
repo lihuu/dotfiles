@@ -7,3 +7,8 @@
   bash scripts/daily-summary.sh                            # 检查今天
   SUMMARY_DATE=2026-07-23 bash scripts/daily-summary.sh    # 测试历史日期
   ```
+- `install-herdr-skill.sh`: 把 herdr 官方 agent skill 安装为"主副本 + 全量软链"模式：主副本 `~/.agents/skills/herdr/SKILL.md`（`herdr --skill` 动态生成），软链覆盖所有 Agent 的 skills 目录（claude/codex/opencode 等 61 处）。让跑在 herdr 窗格里的任意主 agent 具备"自己发起多 agent 协作"的能力：自行决定窗格布局、派发任务、收集汇总。herdr 升级后重跑刷新主副本即可全量生效：
+
+  ```bash
+  bash scripts/install-herdr-skill.sh
+  ```
