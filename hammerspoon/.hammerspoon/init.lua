@@ -203,3 +203,27 @@ hs.hotkey.bind(hhkbMods, "q", quitAllApp)
 hs.hotkey.bind(mods, "q", quitAllApp)
 
 hs.alert.show("App switcher loaded")
+
+------------------------------------------------------------
+-- 长按/短按检测(实现见同目录 longshort.lua)
+-- 【当前已停用】需要时把 LONGSHORT_ENABLED 改为 true,再 Reload Config
+--   演示键:右 Command(rCmd),不影响打字与其他快捷键:
+--     快速点按               -> onPressShort
+--     按住超过阈值(默认0.5s) -> onPressLong(达到阈值即刻触发,无需等松手)
+--     按住期间当修饰键组合用  -> 自动忽略,不会误判
+-- 后续要接入真实功能或新增按键,在下面的 if 块里继续添加绑定即可。
+------------------------------------------------------------
+local LONGSHORT_ENABLED = false
+if LONGSHORT_ENABLED then
+	local longshort = require("longshort")
+	LongShortDemo = longshort.new({
+		key = "rightcmd",
+		threshold = 0.5,
+		onPressShort = function(ms)
+			hs.alert.show(string.format("rCmd 短按 %dms", ms))
+		end,
+		onPressLong = function()
+			hs.alert.show("rCmd 长按")
+		end,
+	}):start()
+end
