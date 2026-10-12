@@ -227,3 +227,11 @@ if LONGSHORT_ENABLED then
 		end,
 	}):start()
 end
+
+------------------------------------------------------------
+-- 全屏截图 → ~/Downloads/Screenshots/<时间戳>.png
+-- 【已启用】快捷键 ⌘⌥⇧S(沿用 hhkbMods 那套 prefix)
+--   实现与参数(保存目录/是否要快门声/提示时长)见同目录 screenshot.lua 顶部
+------------------------------------------------------------
+local screenshot = require("screenshot")
+screenshot:start()
