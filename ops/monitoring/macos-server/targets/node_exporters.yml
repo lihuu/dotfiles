@@ -21,11 +21,3 @@
     host_alias: macbook-pro
     role: macbook-pro
     site: tailscale
-
-# vm-ubuntu 网关：dae 代理出口流量 exporter（:9101，自建 systemd 服务）
-- targets:
-    - 192.168.2.21:9101
-  labels:
-    host_alias: li-ubuntu-vm-server-dae
-    role: dae-proxy-exporter
-    site: lan
