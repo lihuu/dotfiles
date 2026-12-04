@@ -1,4 +1,4 @@
---require("hs.ipc")
+require("hs.ipc")
 
 local mods = { "cmd", "alt", "ctrl" }
 -- hhkb的键位比较特殊，使用上面的那个mods按起来不爽
