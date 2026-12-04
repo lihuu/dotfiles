@@ -235,3 +235,26 @@ end
 ------------------------------------------------------------
 local screenshot = require("screenshot")
 screenshot:start()
+
+------------------------------------------------------------
+-- DialogGuard:无人值守弹窗超时拒绝(独立 Spoon,见 Spoons/DialogGuard.spoon/)
+-- 【已启用】TCC 权限弹窗 / Gatekeeper 运行确认 / 互联网下载确认弹窗出现后,
+--   如果 15 秒内没人处理,自动点击「拒绝 / 取消」,避免后台任务无限期等待。
+--   安全边界:绝不点「允许 / 打开 / 仍要打开」;普通应用弹窗、文件选择框、
+--   密码框默认不处理;只有确认弹窗已消失才记 success。
+--   诊断:Console 里 dialogguard.probe:dump() / dialogguard.status()
+--   关闭:enabled 改 false,或删掉这段。原理与限制见 Spoon 内 docs/dialog-guard.md
+------------------------------------------------------------
+local dialogGuard = hs.loadSpoon("DialogGuard")
+dialogGuard:start({
+	enabled = true,
+	timeout = 15,
+	debug = false,
+})
+
+
+------------------------------------------------------------
+-- wifi-mic：已迁入 Rust (wifi-mic-bridge --install 走 LaunchAgent 守护)
+-- 详情与配置项在 ~/.config/wifi-mic/config
+------------------------------------------------------------
+-- pcall(function() require("wifi_mic") end)
