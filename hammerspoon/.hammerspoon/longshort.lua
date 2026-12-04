@@ -120,6 +120,11 @@ local function startSession(id)
 	}
 	sessions[id] = sess
 
+	if b.onDown then
+		local ok, err = pcall(b.onDown)
+		if not ok then log.e("onDown 出错: " .. tostring(err)) end
+	end
+
 	if b.fireLongOnThreshold then
 		-- 按住达到阈值时立刻触发长按,不必等松手;期间若已变成组合操作则放弃
 		sess.timer = hs.timer.doAfter(b.threshold, function()
@@ -146,6 +151,11 @@ local function finishSession(id)
 	end
 	cancelTimer(s)
 
+	if b.onUp then
+		local ok, err = pcall(b.onUp)
+		if not ok then log.e("onUp 出错: " .. tostring(err)) end
+	end
+
 	local ms = math.floor((clockNow() - s.downTime) * 1000 + 0.5)
 	if s.combo then
 		log.f("%s 作为组合键使用(%dms),忽略", b.label, ms)
@@ -157,10 +167,10 @@ local function finishSession(id)
 	end
 	if ms >= b.threshold * 1000 then
 		log.f("%s 长按 %dms", b.label, ms)
-		b.onPressLong()
+		if b.onPressLong then b.onPressLong() end
 	else
 		log.f("%s 短按 %dms", b.label, ms)
-		b.onPressShort(ms)
+		if b.onPressShort then b.onPressShort(ms) end
 	end
 end
 
@@ -295,8 +305,9 @@ end
 function M.new(cfg)
 	assert(type(cfg) == "table", "longshort.new: 需要传入配置表")
 	assert(cfg.key ~= nil, "longshort.new: 缺少 key 配置")
-	assert(type(cfg.onPressShort) == "function", "longshort.new: 缺少 onPressShort 回调")
-	assert(type(cfg.onPressLong) == "function", "longshort.new: 缺少 onPressLong 回调")
+	local hasAny = type(cfg.onPressShort) == "function" or type(cfg.onPressLong) == "function"
+		or type(cfg.onDown) == "function" or type(cfg.onUp) == "function"
+	assert(hasAny, "longshort.new: onPressShort/onPressLong/onDown/onUp 至少要给一个")
 
 	local threshold = tonumber(cfg.threshold) or DEFAULT_THRESHOLD
 	assert(threshold > 0, "longshort.new: threshold 必须大于 0")
@@ -307,8 +318,11 @@ function M.new(cfg)
 	-- suppress 只对有 keyUp 的普通按键有意义,修饰键恒为透传
 	binding.suppress = (cfg.suppress == true) and not binding.isModifier
 	binding.fireLongOnThreshold = (cfg.fireLongOnThreshold ~= false)
+		and (type(cfg.onPressLong) == "function")
 	binding.onPressShort = cfg.onPressShort
 	binding.onPressLong = cfg.onPressLong
+	binding.onDown = cfg.onDown -- 按下立刻触发（按住说话用）
+	binding.onUp = cfg.onUp     -- 松开立刻触发（按住说话用）
 
 	nextID = nextID + 1
 	local id = "binding_" .. nextID
