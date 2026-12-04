@@ -1,8 +1,12 @@
-require("hs.ipc")
-
 -- 配置来源：local_config.lua = 仓库默认值；本机差异写在 ~/.hammerspoon/init.local.lua
 -- （该文件不入库，可逐键覆盖，详见 local_config.lua 顶部与 init.local.example.lua）
 local cfg = require("local_config").load()
+
+-- hs.ipc：终端 `hs -c '...'` 遥控 Hammerspoon 的本地入口。默认关闭，
+-- 需要的机器 / 临时排查时在 init.local.lua 里写 ipc = { enabled = true }。
+if cfg.ipc.enabled then
+	require("hs.ipc")
+end
 
 local mods = cfg.mods
 -- hhkb的键位比较特殊，使用上面的那个mods按起来不爽

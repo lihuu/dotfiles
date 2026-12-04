@@ -109,4 +109,6 @@ dialogGuard:start({ enabled = cfg.dialogGuard.enabled, timeout = cfg.dialogGuard
 
 菜单栏 **Hammerspoon → Reload Config**。
 
-说明：`hs.ipc` 用于从终端执行 `hs -c '…'` 遥控 Hammerspoon，与标题检测无关；当前入口已加载 ipc。
+说明：`hs.ipc` 用于从终端执行 `hs -c '…'` 遥控 Hammerspoon，与标题检测等一律无关。
+默认 **不加载**（常开等于给同用户进程开了个执行 Lua 的口子）；需要终端遥控时在
+`init.local.lua` 里写 `ipc = { enabled = true }` 后 Reload Config。

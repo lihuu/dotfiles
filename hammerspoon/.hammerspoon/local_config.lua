@@ -51,6 +51,13 @@ local DEFAULTS = {
 	-- 配置加载完成时的屏幕提示
 	showLoadedAlert = true,
 
+	-- hs.ipc：给终端 `hs -c '...'` / `hs -m` 开本地入口（Mach port）。
+	-- 只影响「从 shell 遥控 Hammerspoon」，热键、标题检测等一律不依赖它。
+	-- 默认关闭：任何以当前身份运行的进程都能借此在 Hammerspoon 里执行代码
+	-- （发按键、读剪贴板），不常用就没必要常开。需要时在 init.local.lua 里
+	-- 写 ipc = { enabled = true } 即可（见 init.local.example.lua）。
+	ipc = { enabled = false },
+
 	-- 显示时间(AClock):prefix + T,同时把时间写入剪贴板
 	clock = { enabled = true },
 

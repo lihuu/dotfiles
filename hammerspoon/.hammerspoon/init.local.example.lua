@@ -24,6 +24,9 @@ return {
 	-- 	p = false,                   -- 本机不装 ChatGPT App,去掉这个绑定
 	-- },
 
+	-- 需要从终端用 `hs -c '...'` / `hs -m` 遥控 Hammerspoon 时打开（默认关闭）
+	-- ipc = { enabled = true },
+
 	-- 无人值守主机(Mac mini / 远程机器)才打开弹窗超时拒绝
 	-- dialogGuard = { enabled = true, timeout = 20 },
 
