@@ -66,3 +66,6 @@ tst
 **/.zshrc.private
 **/.zshrc.local
 .alma-snapshots
+
+### Hammerspoon 本机覆盖层（机器私有，绝不进仓库）
+hammerspoon/.hammerspoon/init.local.lua
