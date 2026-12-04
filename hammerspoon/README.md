@@ -17,6 +17,7 @@
 | `.hammerspoon/longshort.lua` | 单键长按/短按检测模块（配合 `init.lua` 尾部的演示绑定） |
 | `.hammerspoon/Spoons/DialogGuard.spoon/` | DialogGuard（独立 Spoon）：TCC / Gatekeeper 弹窗超时自动拒绝，含模块、纯 Lua 单测与文档，可单独发布 |
 | `docs/auto-ime.md` | **AutoIme 方案调研与设计结论**（现状、标题边界、上报方案、路线图） |
+| `legacy/wifi_mic.lua` | 已废弃的 wifi_mic Lua 实现，仅留档（不在运行目录内，不会加载），见 [legacy/README.md](./legacy/README.md) |
 
 ## AutoIme（自动输入法）
 
@@ -76,4 +77,4 @@ spoon.DialogGuard:start({ enabled = false, timeout = 15, debug = false })
 
 菜单栏 **Hammerspoon → Reload Config**。
 
-说明：`hs.ipc` 用于从终端执行 `hs -c '…'` 遥控 Hammerspoon，与标题检测无关；当前入口默认未加载 ipc。
+说明：`hs.ipc` 用于从终端执行 `hs -c '…'` 遥控 Hammerspoon，与标题检测无关；当前入口已加载 ipc。
