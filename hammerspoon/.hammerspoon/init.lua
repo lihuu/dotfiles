@@ -238,16 +238,18 @@ screenshot:start()
 
 ------------------------------------------------------------
 -- DialogGuard:无人值守弹窗超时拒绝(独立 Spoon,见 Spoons/DialogGuard.spoon/)
--- 【已启用】TCC 权限弹窗 / Gatekeeper 运行确认 / 互联网下载确认弹窗出现后,
+-- 【本机默认关闭】TCC 权限弹窗 / Gatekeeper 运行确认 / 互联网下载确认弹窗出现后,
 --   如果 15 秒内没人处理,自动点击「拒绝 / 取消」,避免后台任务无限期等待。
 --   安全边界:绝不点「允许 / 打开 / 仍要打开」;普通应用弹窗、文件选择框、
 --   密码框默认不处理;只有确认弹窗已消失才记 success。
+--   注意:交互使用的笔记本会手点授权弹窗,开着会被抢先取消,故 enabled = false;
+--   无人值守主机(如 Mac mini)改为 true 后 Reload Config 即可。
 --   诊断:Console 里 dialogguard.probe:dump() / dialogguard.status()
---   关闭:enabled 改 false,或删掉这段。原理与限制见 Spoon 内 docs/dialog-guard.md
+--   原理与限制见 Spoon 内 docs/dialog-guard.md
 ------------------------------------------------------------
 local dialogGuard = hs.loadSpoon("DialogGuard")
 dialogGuard:start({
-	enabled = true,
+	enabled = false,
 	timeout = 15,
 	debug = false,
 })
