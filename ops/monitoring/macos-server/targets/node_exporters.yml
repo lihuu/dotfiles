@@ -6,6 +6,14 @@
     role: central-monitor-host
     site: lan
 
+# 物理软路由网关 li-ubuntu-router (linux-router-kit, 主网关 + DAE)
+- targets:
+    - 192.168.2.1:9100
+  labels:
+    host_alias: li-ubuntu-router
+    role: gateway
+    site: lan
+
 # macbook-pro 移动开发机 (通过 Tailscale 专网固定 IP 抓取，漫游换网不断联)
 - targets:
     - 100.76.182.52:9100
