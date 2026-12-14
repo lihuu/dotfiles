@@ -30,7 +30,8 @@ def build_message(payload: dict) -> tuple[str, str]:
     common = payload.get("commonLabels") or {}
     alerts = payload.get("alerts") or []
     alertname = common.get("alertname", "PrometheusAlert")
-    title = f"[{MONITORED_HOSTNAME}] {status} {alertname}"
+    resolved = status == "RESOLVED"
+    title = f"[{MONITORED_HOSTNAME}] {"\u2705 已恢复" if resolved else status} {alertname}"
 
     lines = []
     for alert in alerts[:5]:
@@ -40,9 +41,15 @@ def build_message(payload: dict) -> tuple[str, str]:
         severity = labels.get("severity", "unknown")
         summary = annotations.get("summary", alertname)
         description = annotations.get("description", "")
-        lines.append(f"- {instance} [{severity}] {summary}")
-        if description:
-            lines.append(f"  {description}")
+        if resolved:
+            lines.append(f"- {instance} 已恢复：{summary}")
+            ends_at = alert.get("endsAt", "")
+            if ends_at:
+                lines.append(f"  恢复时间 {ends_at}")
+        else:
+            lines.append(f"- {instance} [{severity}] {summary}")
+            if description:
+                lines.append(f"  {description}")
 
     extra = len(alerts) - 5
     if extra > 0:
