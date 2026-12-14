@@ -6,14 +6,6 @@
     role: central-monitor-host
     site: lan
 
-# vm-ubuntu 旁路网关 (局域网固定 IP)
-- targets:
-    - 192.168.2.21:9100
-  labels:
-    host_alias: li-ubuntu-vm-server
-    role: linux-server
-    site: lan
-
 # macbook-pro 移动开发机 (通过 Tailscale 专网固定 IP 抓取，漫游换网不断联)
 - targets:
     - 100.76.182.52:9100
