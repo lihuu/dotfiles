@@ -65,3 +65,7 @@ tst
 ### zsh 本地隔离层（秘密 + 安装器注入，绝不进仓库）
 **/.zshrc.private
 **/.zshrc.local
+.alma-snapshots
+
+### Hammerspoon 本机覆盖层（机器私有，绝不进仓库）
+hammerspoon/.hammerspoon/init.local.lua

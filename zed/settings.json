@@ -1,4 +1,13 @@
 {
+  "context_servers": {
+    "magpie-artifacts": {
+      "command": "/Applications/magpie.app/Contents/MacOS/magpie",
+      "args": [
+        "mcp",
+        "artifacts"
+      ]
+    }
+  },
   "project_panel": {
     "dock": "left"
   },
@@ -32,7 +41,7 @@
     }
   },
   "edit_predictions": {
-    "provider": "copilot"
+    "provider": "none"
   },
   "agent": {
     "default_profile": "write",
